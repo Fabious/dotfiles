@@ -21,8 +21,8 @@ It installs Chrome, Docker, kitty, the JetBrainsMono Nerd Font, the shell tools
 (git-delta, ripgrep, zoxide, keychain, lsd, zellij, tree-sitter, starship, fzf,
 mise) and fish (set as the login shell), then checks out the dotfiles into
 `$HOME`, then installs cargo, bob, the latest stable Neovim and the mise tools
-(Node, lazygit, lazydocker, gh, fd, bat). Files already in the way are moved to
-`~/.dotfiles-backup/<date>/` first. Re-running it is safe.
+(Node, Go, lazygit, lazydocker, gh, fd, bat). Files already in the way are moved
+to `~/.dotfiles-backup/<date>/` first. Re-running it is safe.
 
 ### After the first run
 
@@ -72,7 +72,7 @@ includes and `.gitignore` excludes.
 ## Updating
 
 ```sh
-mise upgrade        # the mise tools (node, lazygit, gh, fd, bat…)
+mise upgrade        # the mise tools (node, go, lazygit, gh, fd, bat…)
 bob use stable      # Neovim, to the latest stable release
 ```
 
@@ -118,6 +118,7 @@ when you need them. `config.fish` skips any tool that isn't installed.
 | [mise][mise] | Runtime version manager (node, python…), replaces asdf | `install.sh` (official script → `~/.local/bin`) |
 | [docker][docker] | Containers, with `docker compose` (`dc`) | `install.sh` (apt `docker.io`, `docker-compose-v2`) |
 | [lazydocker][lazydocker] | Docker TUI (`ld`) | `install.sh` (mise) |
+| [go][go] | The Go toolchain | `install.sh` (mise) |
 
 `bat` and `fd` come from mise rather than apt on purpose: Debian/Ubuntu ship
 them as `batcat` and `fdfind`, and the configs here expect the upstream names.
@@ -146,7 +147,7 @@ sudo vim /etc/X11/xorg.conf.d/00-keyboard.conf
 
 Global runtimes and tools are listed in `~/.config/mise/config.toml`, and
 `install.sh` installs them with `mise install`: Node (Neovim's Mason installs
-several language servers with npm), lazygit, lazydocker, gh, fd and bat.
+several language servers with npm), Go, lazygit, lazydocker, gh, fd and bat.
 
 ```sh
 # Add a tool to the list and install it
@@ -182,6 +183,7 @@ I use the [JetBrainsMono Nerd Font][jetbrainsmono-nerd-font], installed by
 [fish]: https://fishshell.com/
 [fzf]: https://github.com/junegunn/fzf
 [gh]: https://github.com/cli/cli
+[go]: https://go.dev/
 [jq]: https://github.com/jqlang/jq
 [keychain]: https://github.com/funtoo/keychain
 [kitty]: https://sw.kovidgoyal.net/kitty/
