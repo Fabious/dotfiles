@@ -43,6 +43,15 @@ alias gstat 'git show HEAD --stat'
 alias gw 'git switch'
 alias nah 'git reset --hard && git clean -df'
 
+# Review (diffview.nvim)
+alias dv 'nvim -c "DiffviewOpen"'
+alias dvb 'nvim -c "DiffviewOpen origin/HEAD...HEAD"'
+alias dvc 'nvim -c "DiffviewFileHistory --range=origin/HEAD..HEAD"'
+alias dvl 'nvim -c "DiffviewOpen HEAD~1"'
+function dvf -d 'History of one file in diffview'
+    nvim $argv[1] -c "DiffviewFileHistory %"
+end
+
 # PNPM
 alias pn pnpm
 

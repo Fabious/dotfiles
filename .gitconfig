@@ -49,6 +49,7 @@
   max-line-length = 700
   navigate = true
   dark = true
+  features = side-by-side
 
 [diff]
   colorMoved = default

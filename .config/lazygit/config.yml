@@ -1,0 +1,6 @@
+git:
+  diffRenderers:
+    # Delta is side-by-side everywhere else (delta.features in ~/.gitconfig).
+    # Here --features replaces that list, so the diff panel stays unified
+    # until it is wide enough for two columns.
+    - command: delta --{{colorScheme}} --paging=never --features=lazygit {{if gt .width 160}}--side-by-side{{end}}
